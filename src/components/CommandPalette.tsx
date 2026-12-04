@@ -1,5 +1,6 @@
+
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Search,
   ArrowRight,
@@ -10,7 +11,6 @@ import {
   Linkedin,
   Sun,
   Moon,
-  Image as ImageIcon,
   X,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -28,14 +28,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onClose,
   isDark,
   onToggleTheme,
-  onOpenPhotoGuidance,
 }) => {
   const [search, setSearch] = useState('');
   const [copied, setCopied] = useState<string | null>(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (isOpen) onClose();
         else setSearch('');
@@ -53,6 +52,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const navigateTo = (selector: string) => {
     onClose();
     const el = document.querySelector(selector);
+
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -80,14 +80,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     {
       category: 'Navigation',
       items: [
-        { label: 'Jump to Hero / Top', action: () => navigateTo('#hero'), tag: 'Nav' },
-        { label: 'About & Core Disciplines', action: () => navigateTo('#about'), tag: 'Nav' },
-        { label: 'Technical Skills Matrix', action: () => navigateTo('#skills'), tag: 'Nav' },
-        { label: 'Selected Engineering Projects', action: () => navigateTo('#projects'), tag: 'Nav' },
-        { label: 'Research & ICTEST Publication', action: () => navigateTo('#publications'), tag: 'Nav' },
-        { label: 'Experience & Leadership Roles', action: () => navigateTo('#experience'), tag: 'Nav' },
-        { label: 'Education & Certifications', action: () => navigateTo('#education'), tag: 'Nav' },
-        { label: 'Contact & Transmit Message', action: () => navigateTo('#contact'), tag: 'Nav' },
+        { label: 'Jump to Top', action: () => navigateTo('#hero'), tag: 'Section' },
+        { label: 'About & Core Disciplines', action: () => navigateTo('#about'), tag: 'Section' },
+        { label: 'Technical Skills Matrix', action: () => navigateTo('#skills'), tag: 'Section' },
+        { label: 'Engineering Projects', action: () => navigateTo('#projects'), tag: 'Section' },
+        { label: 'Research & Publications', action: () => navigateTo('#publications'), tag: 'Section' },
+        { label: 'Experience & Leadership Roles', action: () => navigateTo('#experience'), tag: 'Section' },
+        { label: 'Education & Certifications', action: () => navigateTo('#education'), tag: 'Section' },
+        { label: 'Contact Me', action: () => navigateTo('#contact'), tag: 'Section' },
       ],
     },
     {
@@ -96,17 +96,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         {
           label: 'Copy Email Address',
           action: () => copyText(PERSONAL_INFO.email, 'email'),
-          tag: copied === 'email' ? 'Copied!' : 'Action',
-          icon: copied === 'email' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />,
+          tag: copied === 'email' ? 'Copied' : 'Copy',
+          icon: copied === 'email'
+            ? <Check className="w-4 h-4 text-emerald-400" />
+            : <Copy className="w-4 h-4" />,
         },
         {
           label: 'Copy Phone Number',
           action: () => copyText(PERSONAL_INFO.phone, 'phone'),
-          tag: copied === 'phone' ? 'Copied!' : 'Action',
-          icon: copied === 'phone' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />,
+          tag: copied === 'phone' ? 'Copied' : 'Copy',
+          icon: copied === 'phone'
+            ? <Check className="w-4 h-4 text-emerald-400" />
+            : <Copy className="w-4 h-4" />,
         },
         {
-          label: 'Download Curriculum Vitae (PDF)',
+          label: 'Download Curriculum Vitae ',
           action: () => {
             window.open(PERSONAL_INFO.resumePath, '_blank');
             onClose();
@@ -115,21 +119,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           icon: <FileText className="w-4 h-4 text-[#38bdf8]" />,
         },
         {
-          label: 'Toggle Visual Theme (Light/Dark)',
+          label: 'Toggle Visual Theme',
           action: () => {
             onToggleTheme();
           },
-          tag: isDark ? 'Light' : 'Dark',
-          icon: isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />,
-        },
-        {
-          label: 'Photos & Customization Guidance',
-          action: () => {
-            onClose();
-            onOpenPhotoGuidance();
-          },
-          tag: 'Info',
-          icon: <ImageIcon className="w-4 h-4 text-[#38bdf8]" />,
+          tag: isDark ? 'Light mode' : 'Dark mode',
+          icon: isDark
+            ? <Sun className="w-4 h-4" />
+            : <Moon className="w-4 h-4" />,
         },
       ],
     },
@@ -137,12 +134,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       category: 'External Links',
       items: [
         {
-          label: 'GitHub Profile (@Nightsky2004)',
+          label: 'GitHub Profile',
           action: () => {
             window.open(PERSONAL_INFO.github, '_blank');
             onClose();
           },
-          tag: 'External',
+          tag: 'Website',
           icon: <Github className="w-4 h-4" />,
         },
         {
@@ -151,7 +148,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             window.open(PERSONAL_INFO.linkedin, '_blank');
             onClose();
           },
-          tag: 'External',
+          tag: 'Website',
           icon: <Linkedin className="w-4 h-4 text-[#38bdf8]" />,
         },
       ],
@@ -174,61 +171,79 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     >
       <motion.div
         onClick={(e) => e.stopPropagation()}
-        initial={{ opacity: 0, scale: 0.96, y: -10 }}
+        initial={{ opacity: 0, scale: 0.98, y: -8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: -10 }}
-        transition={{ duration: 0.2 }}
-        className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-2xl text-[var(--color-text-primary)]"
+        exit={{ opacity: 0, scale: 0.98, y: -8 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-2xl text-[var(--color-text-primary)]"
       >
-        {/* Search Input Bar */}
+
+        {/* Search Bar */}
         <div className="flex items-center gap-3 border-b border-[var(--color-border)] px-5 py-4">
-          <Search className="h-5 w-5 text-[#38bdf8]" />
+          <Search className="h-5 w-5 shrink-0 text-[#38bdf8]" />
+
           <input
             type="text"
             autoFocus
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Type a command or jump to section..."
-            className="flex-1 bg-transparent font-sans text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-tertiary)] focus:outline-none"
+            placeholder="Search sections, projects or actions..."
+            className="flex-1 min-w-0 bg-transparent font-sans text-[15px] sm:text-base font-normal tracking-normal text-[var(--color-text-primary)] placeholder-[var(--color-text-tertiary)] focus:outline-none"
           />
+
           <button
             onClick={onClose}
-            className="rounded-lg p-1 text-[var(--color-text-tertiary)] hover:text-white"
+            aria-label="Close command palette"
+            className="rounded-lg p-1.5 text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-surface)] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Results List */}
-        <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4">
+        {/* Command Results */}
+        <div className="max-h-[60vh] overflow-y-auto p-3 space-y-5">
+
           {filteredActions.length === 0 ? (
-            <div className="p-8 text-center font-mono text-xs text-[var(--color-text-tertiary)]">
+            <div className="p-8 text-center font-sans text-[15px] text-[var(--color-text-secondary)]">
               No matching commands found.
             </div>
           ) : (
             filteredActions.map((group, gIdx) => (
-              <div key={gIdx} className="space-y-1">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-text-tertiary)] px-3 py-1 block">
-                  {group.category}
-                </span>
+              <div key={gIdx} className="space-y-1.5">
+
+                {/* Category Title */}
+                <div className="px-3 py-2">
+                  <span className="font-sans text-sm font-semibold tracking-normal text-[var(--color-text-secondary)]">
+                    {group.category}
+                  </span>
+                </div>
+
+                {/* Individual Actions */}
                 {group.items.map((item, iIdx) => (
                   <button
                     key={iIdx}
                     onClick={item.action}
-                    className="w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-left font-sans text-xs sm:text-sm text-[var(--color-text-primary)] hover:bg-[#38bdf8]/10 hover:text-[#38bdf8] transition-colors group"
+                    className="w-full flex items-center justify-between gap-3 rounded-lg px-3 py-3 text-left font-sans text-sm sm:text-[15px] font-normal tracking-normal text-[var(--color-text-primary)] hover:bg-[#38bdf8]/10 hover:text-[#38bdf8] transition-colors group"
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+
                       {item.icon && (
-                        <span className="text-[var(--color-text-secondary)] group-hover:text-[#38bdf8]">
+                        <span className="shrink-0 text-[var(--color-text-secondary)] group-hover:text-[#38bdf8] transition-colors">
                           {item.icon}
                         </span>
                       )}
-                      <span>{item.label}</span>
+
+                      <span className="truncate">
+                        {item.label}
+                      </span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] text-[var(--color-text-tertiary)] group-hover:text-[#38bdf8]">
+
+                    {/* Right-side Description */}
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="font-sans text-[13px] font-medium tracking-normal text-[var(--color-text-secondary)] group-hover:text-[#38bdf8] transition-colors">
                         {item.tag}
                       </span>
+
                       <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
                   </button>
@@ -238,11 +253,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           )}
         </div>
 
-        {/* Palette Footer */}
-        <div className="flex items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-bg)]/50 px-5 py-2.5 font-mono text-[11px] text-[var(--color-text-tertiary)]">
-          <span>Navigate with mouse or keyboard</span>
-          <span>[ESC] to dismiss</span>
+        {/* Footer */}
+        <div className="flex items-center justify-between gap-3 border-t border-[var(--color-border)] bg-[var(--color-bg)]/50 px-5 py-3">
+
+          <span className="font-sans text-[13px] font-normal tracking-normal text-[var(--color-text-secondary)]">
+            Navigate using your mouse or keyboard
+          </span>
+
+          <span className="font-sans text-[13px] font-medium tracking-normal text-[var(--color-text-secondary)] whitespace-nowrap">
+            Esc to close
+          </span>
+
         </div>
+
       </motion.div>
     </div>
   );
