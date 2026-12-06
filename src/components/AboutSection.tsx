@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, Radio, Shield, GraduationCap, Award } from 'lucide-react';
@@ -32,8 +33,8 @@ export const AboutSection: React.FC = () => {
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
         <div className="flex items-center gap-4 mb-8">
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#38bdf8]">
-            01 // About Me
+          <span className="font-sans text-sm font-medium tracking-normal text-[#38bdf8]">
+            01 <span className="mx-1 text-[#38bdf8]/60">/</span> About Me
           </span>
           <span className="h-px flex-1 bg-[var(--color-border)]" />
         </div>
@@ -44,8 +45,8 @@ export const AboutSection: React.FC = () => {
             I <span className="font-semibold text-[#38bdf8]">design</span>,{' '}
             <span className="font-semibold text-[#38bdf8]">build</span>, and{' '}
             <span className="font-semibold text-[#38bdf8]">deploy</span> intelligent systems that bridge low-level embedded hardware and high-level autonomous intelligence.{' '}
-            From <span className="text-[var(--color-text-primary)] font-medium">Visual-Inertial SLAM</span> on Raspberry Pi 5 to{' '}
-            <span className="text-[var(--color-text-primary)] font-medium">anti-jamming wireless modems</span> in GNU Radio — I turn theoretical mathematics into resilient machines that thrive in the physical world.
+            From <span className="text-[var(--color-text-primary)] font-medium">embedded development and sensor integration</span> to{' '}
+            <span className="text-[var(--color-text-primary)] font-medium">autonomous platforms, computer vision, and wireless communication</span> — I focus on developing practical engineering solutions that bring hardware and software together.
           </h2>
         </div>
 
