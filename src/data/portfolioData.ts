@@ -92,42 +92,26 @@ export const PERSONAL_INFO = {
   bioDescription: "I bridge the gap between low-level hardware constraints and high-level algorithmic intelligence. With a dual-degree background in Electronics & Communications (CUSAT) and Data Science (IIT Madras), I combine robotics engineering, DSP, and machine learning to build resilient systems for GPS-denied environments and complex wireless channels."
 };
 
-export const RELEVANT_COURSEWORK = [
-  "Linear Algebra & Transform Techniques",
-  "Calculus",
-  "Signals & Systems",
-  "Digital Signal Processing (DSP)",
-  "Digital Image Processing",
-  "Artificial Intelligence & Robotics",
-  "Microprocessors & Microcontrollers",
-  "Embedded Systems",
-  "Cyber Physical Systems",
-  "Control Systems",
-  "RF Circuit Design",
-  "Object Oriented Programming in C++",
-  "Data Communications & Networking"
-];
-
 export const SKILL_CATEGORIES = [
   {
     symbol: "◈",
     title: "Robotics & Autonomous Systems",
-    skills: ["ROS", "Gazebo", "Visual-Inertial SLAM", "ToF LiDAR", "Multi-Sensor Fusion", "Autonomous Navigation", "UAVs / Drones", "Avionics Architecture", "Path Planning"]
+    skills: ["ROS", "Gazebo", "Visual-Inertial SLAM", "ToF LiDAR", "Multi-Sensor Fusion", "Autonomous Navigation", "UAVs / Drones", "Avionics Architecture", "Path Planning", "Control Systems", "Cyber-Physical Systems"]
   },
   {
     symbol: "⬡",
     title: "Embedded Systems & Hardware",
-    skills: ["Raspberry Pi 5", "ESP8266", "ARM Microcontrollers", "Arduino", "KiCad (PCB)", "SolidWorks (CAD)", "VLSI SoC (Verilog HDL)", "Proteus", "LTSpice", "ANSYS HFSS"]
+    skills: ["Raspberry Pi 5", "ESP8266", "ARM Microcontrollers", "Arduino", "Embedded Systems", "Microprocessors & Microcontrollers", "KiCad (PCB)", "SolidWorks (CAD)", "VLSI SoC (Verilog HDL)", "Proteus", "LTSpice", "ANSYS HFSS"]
   },
   {
     symbol: "⚡",
     title: "SDR & Wireless Communication",
-    skills: ["GNU Radio", "Software-Defined Radio", "USRP (Ettus B210)", "RTL-SDR", "Spectrum Sensing", "FSK Modulation", "Anti-Jamming Systems", "NBFM Transmission", "RF Circuits"]
+    skills: ["GNU Radio", "Software-Defined Radio", "USRP (Ettus B210)", "RTL-SDR", "Digital Signal Processing (DSP)", "Signals & Systems", "Spectrum Sensing", "FSK Modulation", "Anti-Jamming Systems", "NBFM Transmission", "RF Circuits", "Data Communications & Networking"]
   },
   {
     symbol: "△",
     title: "Software, AI & Tools",
-    skills: ["Python", "C++", "C", "Java", "OpenCV", "Computer Vision", "Flask", "Django", "SQL", "Linux / Bash", "MATLAB", "LaTeX", "Git / GitHub", "VS Code"]
+    skills: ["Python", "C++", "C", "Java", "OpenCV", "Computer Vision", "Digital Image Processing", "Object-Oriented C++", "Linear Algebra & Transforms", "Flask", "Django", "SQL", "Linux / Bash", "MATLAB", "LaTeX", "Git / GitHub", "VS Code"]
   }
 ];
 
